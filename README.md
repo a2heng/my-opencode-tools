@@ -1,39 +1,12 @@
 # my-opencode-tools
 
-给 [OpenCode](https://opencode.ai) 用的两个独立工具：
+给 [OpenCode](https://opencode.ai) 用的工具：
 
 | 目录 | 类型 | 作用 |
 | --- | --- | --- |
-| [`opencode-live-compact/`](opencode-live-compact/) | **插件**（git submodule，MIT） | 上游 [Haoming9527/opencode-live-compact](https://github.com/Haoming9527/opencode-live-compact)。完成回合后就地缩短历史，原文归档、可 `live_compact_recall` 回读；全程不调模型 |
 | [`cache-hit/`](cache-hit/) | **Web 看板**（零依赖 Node） | 浏览器里实时查看各会话的提示词缓存命中率、每步 tokens 与花费 |
 
-## opencode-live-compact —— 插件
-
-[上游 OpenCode 移植](https://github.com/Haoming9527/opencode-live-compact)（DSH Live Compact 作者
-在 README 里点名的实现，MIT）。submodule 钉在 `19a3faa`（npm `0.1.2`），构建产物不入库，
-首次使用要装依赖并编译：
-
-```bash
-git submodule update --init --recursive
-cd opencode-live-compact
-npm ci && npm run build          # 需要 Node >= 22.18；npm test 需要 Node 24
-```
-
-然后在 `~/.config/opencode/opencode.json` 里用**绝对路径**注册：
-
-```jsonc
-{
-  "plugins": [
-    { "package": "/path/to/my-opencode-tools/opencode-live-compact" }
-  ]
-}
-```
-
-默认参数：20k 上下文起评、单刀至少 1k 源 tokens、每轮最多 3 刀、保护最近 3 个工具轮；
-归档在 `~/.local/state/opencode-live-compact`（默认 256 MiB）。它会改写**已保存的**会话窗口，
-但每个 cut 都先备份原文；备份失败/前缀变化/容量不足时保留全文、不写摘要。另提供
-`live_compact_status` / `live_compact_recall` 两个工具。切换记录见
-[`../agent-records/2026-11-13-switch-to-upstream-opencode-live-compact.md`](../agent-records/2026-11-13-switch-to-upstream-opencode-live-compact.md)。
+> 原本的 `opencode-live-compact` 插件已于 2026-12-05 移除（改回 OpenCode 自带压缩）。
 
 ## cache-hit —— Web 看板
 
@@ -58,6 +31,4 @@ node server.mjs --port 8788
 
 ## License
 
-[MIT](LICENSE)。`opencode-live-compact/` 是上游
-[Haoming9527/opencode-live-compact](https://github.com/Haoming9527/opencode-live-compact)
-（MIT）的 git submodule，版权归原作者；`cache-hit/` 亦为 MIT。
+[MIT](LICENSE)。`cache-hit/` 亦为 MIT。
