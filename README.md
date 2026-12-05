@@ -26,7 +26,7 @@ node server.mjs --port 8788
 仓库里没有任何账号、密码、token、本机会话内容或真实用户路径：
 
 - OpenCode 的 `service.json`（含密码）只在本机读取，已在 `.gitignore` 中排除；
-- 看板/插件不随仓库分发任何会话数据或日志；
+- 看板不随仓库分发任何会话数据或日志；
 - README 里的示例路径都是占位符（`/path/to/...`、`~/.config/...`）。
 
 ## License
