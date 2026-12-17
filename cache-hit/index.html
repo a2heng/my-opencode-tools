@@ -386,17 +386,19 @@ const state = { sessions: [], selected: null, timer: null, autoFollow: true, sho
 const el = (id) => document.getElementById(id)
 
 // —— 命中率配色：0 红 → 50 红橙 → 70 橙 → 80 琥珀 → 90 黄 → 95 绿 → 100 深绿
-// 档位：>=95 很好 / 90~95 较好 / 80~90 一般 / 70~80 偏低 / 50~70 差 / <50 很差
+// 档位：>=99.9 极好 / >=99 很好 / >=98 较好 / >=95 一般 / >=90 偏低 / <90 差
 // 绿色只在 >=95 出现；70~95 一律是暖色（黄/橙），一眼就能看出「不算好」
 const RATE_STOPS = [
-  [0,   [198, 44, 44]],
-  [35,  [214, 66, 40]],
-  [50,  [224, 96, 36]],
-  [65,  [229, 130, 34]],
-  [78,  [231, 163, 44]],
-  [88,  [203, 193, 50]],
-  [95,  [120, 196, 78]],
-  [100, [45, 176, 92]],
+  [0,    [153, 27, 27]],
+  [80,   [220, 38, 38]],
+  [90,   [239, 68, 68]],
+  [95,   [249, 115, 22]],
+  [97,   [251, 191, 36]],
+  [98,   [250, 204, 21]],
+  [99,   [190, 242, 100]],
+  [99.5, [134, 239, 172]],
+  [99.9, [74, 222, 128]],
+  [100,  [34, 197, 94]],
 ]
 function rateColor(r) {
   const v = Math.max(0, Math.min(100, Number(r) || 0))
@@ -415,11 +417,12 @@ function rateColor(r) {
 }
 function rateTier(r) {
   if (!(r >= 0)) return ""
-  if (r >= 95) return "很好"
-  if (r >= 90) return "较好"
-  if (r >= 80) return "一般"
-  if (r >= 70) return "偏低"
-  if (r >= 50) return "差"
+  if (r >= 99.9) return "极好"
+  if (r >= 99) return "很好"
+  if (r >= 98) return "较好"
+  if (r >= 95) return "一般"
+  if (r >= 90) return "偏低"
+  if (r >= 80) return "差"
   return "很差"
 }
 
@@ -549,7 +552,7 @@ function renderDetail() {
         ${steps.map((s) => `<div class="bar" title="${pct(s.rate)} · ${rateTier(s.rate)} · ${fmtFull(s.time)} · ${fmt(s.input + s.cacheRead)} tokens" style="height:${Math.max(4, Math.min(100, s.rate))}%;--c:${rateColor(s.rate)}"></div>`).join("")}
       </div>
     </div>
-    <div class="baraxis"><span>${steps.length ? fmtStamp(steps[0].time) : ""}</span><span class="legend">95+ 很好 · 70–95 一般 · &lt;70 差 · &lt;50 很差</span><span>${steps.length ? fmtStamp(steps[steps.length - 1].time) : ""}</span></div>
+    <div class="baraxis"><span>${steps.length ? fmtStamp(steps[0].time) : ""}</span><span class="legend">99.9+ 极好 · 99+ 很好 · 95–99 一般 · &lt;95 差</span><span>${steps.length ? fmtStamp(steps[steps.length - 1].time) : ""}</span></div>
     <h2>逐步明细<span class="count">最近 ${newestFirst.length} 步</span></h2>
     <div>${stepRows(newestFirst.slice(0, 40))}</div>`
   box.scrollTop = scrollTop
